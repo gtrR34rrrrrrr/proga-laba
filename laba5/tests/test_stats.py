@@ -1,4 +1,5 @@
 """Тесты модуля num_series.stats (включая std_dev и skewness_pearson Варианта 9)."""
+
 import pytest
 from num_series.stats import (
     mean,
@@ -72,13 +73,11 @@ class TestSkewnessPearson:
     """Тесты коэффициента асимметрии по Пирсону: 3 * (mean - median) / std_dev."""
 
     @pytest.mark.parametrize("data,expected", [
-        #Симметричный ряд: mean=3, median=3 -> skewness=0.0
+        # Симметричный ряд: mean=3, median=3 -> skewness=0.0
         ([1, 2, 3, 4, 5], 0.0),
-        #Правосторонняя асимметрия: [1, 2, 2, 3, 7]
-        # mean = 3.0, median = 2.0, var = (4+1+1+0+16)/4 = 5.5, sd = sqrt(5.5)
+        # Правосторонняя асимметрия: mean=3.0, median=2.0, var=22/4=5.5
         ([1, 2, 2, 3, 7], 3.0 * (3.0 - 2.0) / (5.5 ** 0.5)),
-        #Левосторонняя асимметрия: [1, 5, 6, 6, 7]
-        #mean = 5.0, median = 6.0, sd = sqrt(5.5)
+        # Левосторонняя асимметрия: mean=5.0, median=6.0, var=22/4=5.5
         ([1, 5, 6, 6, 7], 3.0 * (5.0 - 6.0) / (5.5 ** 0.5)),
     ])
     def test_manual_cases(self, data, expected):
@@ -107,7 +106,7 @@ class TestSummarize:
             "spread",
             "min",
             "max",
-            "skewness_person",
+            "skewness_pearson",
         }
 
     def test_values(self):
@@ -118,7 +117,7 @@ class TestSummarize:
         assert s["spread"] == 4
         assert s["min"] == 1
         assert s["max"] == 5
-        assert s["skewness_person"] == pytest.approx(0.0)
+        assert s["skewness_pearson"] == pytest.approx(0.0)
 
     def test_empty_raises(self):
         with pytest.raises(ValueError):

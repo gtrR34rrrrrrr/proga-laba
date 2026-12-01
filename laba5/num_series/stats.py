@@ -1,7 +1,6 @@
 """Модуль расчёта базовых статистических показателей без сторонних библиотек."""
 
 import math
-
 from typing import Dict, Sequence
 
 
@@ -33,19 +32,6 @@ def spread(data: Sequence[float]) -> float:
     return float(max(data) - min(data))
 
 
-def summarize(data: Sequence[float]) -> Dict[str, float]:
-    """Сводный отчёт: count, mean, median, spread, min, max."""
-    _ensure_not_empty(data)
-    return {
-        "count": len(data),
-        "mean": mean(data),
-        "median": median(data),
-        "spread": spread(data),
-        "min": float(min(data)),
-        "max": float(max(data)),
-        "skewness_person": skewness_pearson(data)
-    }
-
 def std_dev(data: Sequence[float]) -> float:
     """Выборочное стандартное отклонение."""
     _ensure_not_empty(data)
@@ -62,4 +48,18 @@ def skewness_pearson(data: Sequence[float]) -> float:
     sd = std_dev(data)
     if sd == 0:
         return 0.0
-    return 3.0 * (mean(data) - median(data)) / sd           
+    return 3.0 * (mean(data) - median(data)) / sd
+
+
+def summarize(data: Sequence[float]) -> Dict[str, float]:
+    """Сводный отчёт: count, mean, median, spread, min, max, skewness_pearson."""
+    _ensure_not_empty(data)
+    return {
+        "count": len(data),
+        "mean": mean(data),
+        "median": median(data),
+        "spread": spread(data),
+        "min": float(min(data)),
+        "max": float(max(data)),
+        "skewness_pearson": skewness_pearson(data),
+    }

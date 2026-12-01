@@ -1,4 +1,5 @@
 """Тесты модуля num_series.moving_average (SMA, CMA, WMA, EMA, benchmark)."""
+
 import random
 import pytest
 from num_series.moving_average import (
@@ -56,10 +57,14 @@ class TestWeightedMovingAverage:
     """Тесты взвешенной скользящей средней (линейные веса 1..k)."""
 
     def test_linear_weights_basic(self):
-        # Окно, веса: (1*1 + 2*2 + 3*3) / 6 = 14 / 6
-        # Окно, веса: (1*2 + 2*3 + 3*4) / 6 = 20 / 6
+        # Окно [1, 2, 3], веса [1, 2, 3]: (1*1 + 2*2 + 3*3) / 6 = 14 / 6
+        # Окно [2, 3, 4], веса [1, 2, 3]: (1*2 + 2*3 + 3*4) / 6 = 20 / 6
         res = weighted_moving_average([1, 2, 3, 4], 3)
         assert res == pytest.approx([14.0 / 6.0, 20.0 / 6.0])
+
+    def test_window_equals_length(self):
+        # Краевой кейс k == n: (1*10 + 2*20 + 3*30) / 6 = 140 / 6
+        assert weighted_moving_average([10, 20, 30], 3) == pytest.approx([140.0 / 6.0])
 
     def test_window_1_returns_original(self):
         data = [2.0, -4.0, 7.5]
@@ -67,6 +72,11 @@ class TestWeightedMovingAverage:
 
     def test_constant_series(self):
         assert weighted_moving_average([3.0] * 6, 4) == pytest.approx([3.0] * 3)
+
+    @pytest.mark.parametrize("bad_window", [0, -2, 2.5, True])
+    def test_invalid_window_raises(self, bad_window):
+        with pytest.raises(ValueError):
+            weighted_moving_average([1, 2, 3], bad_window)
 
     def test_invalid_inputs_raise(self):
         with pytest.raises(ValueError):

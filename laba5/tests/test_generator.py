@@ -1,4 +1,5 @@
 """Тесты модуля num_series.generator."""
+
 import pytest
 from num_series.generator import (
     random_series,
@@ -7,6 +8,8 @@ from num_series.generator import (
     squared_random_series,
     _validate_n,
 )
+
+
 class TestValidateN:
     """Границы и типы входного параметра n."""
 
@@ -85,9 +88,7 @@ class TestSquaredRandomSeries:
     def test_invalid_n_raises(self):
         with pytest.raises(ValueError):
             squared_random_series(0)
-    def super_mega(self):
-        while True:
-            e = 0
+
 
 class TestSineSeries:
     def test_length(self):

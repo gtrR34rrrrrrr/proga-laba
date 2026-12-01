@@ -1,4 +1,5 @@
 """Самодостаточный запуск проверок без внешних зависимостей (без pytest)."""
+
 from __future__ import annotations
 
 import random
@@ -67,9 +68,10 @@ def _():
     assert median([1, 2, 3, 4, 1000]) == 3
 
 
-@check("spread, skewness_pearson и summarize")
+@check("spread, std_dev, skewness_pearson и summarize")
 def _():
     assert _approx(spread([-5, 5]), 10)
+    assert _approx(std_dev([5, 5, 5]), 0.0)
     assert _approx(skewness_pearson([1, 2, 3, 4, 5]), 0.0)
     assert _approx(skewness_pearson([5, 5, 5]), 0.0)
     s = summarize([1, 2, 3, 4, 5])
@@ -80,7 +82,7 @@ def _():
         "spread",
         "min",
         "max",
-        "skewness_person",
+        "skewness_pearson",
     }
     assert s["count"] == 5 and _approx(s["mean"], 3.0)
 
